@@ -1,0 +1,112 @@
+import React from 'react';
+
+const AddFood = () => {
+    return (
+       <div className="max-w-2xl mx-auto  p-6 bg-white rounded-xl shadow-md border border-gray-100">
+  <h2 className="text-2xl font-bold text-gray-800 mb-6">Add Food for Sharing</h2>
+  
+  {/* Donor Info Section */}
+  <div className="bg-gray-50 p-4 rounded-lg mb-6">
+    <h3 className="font-medium text-gray-700 mb-3">Your Information</h3>
+    <div className="flex items-center space-x-4">
+      <img 
+        src="/user-image.jpg" 
+        alt="User" 
+        className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
+      />
+      <div>
+        <p className="font-medium">John Doe</p>
+        <p className="text-sm text-gray-600">john@example.com</p>
+      </div>
+    </div>
+  </div>
+
+  {/* Food Form Fields */}
+  <div className="space-y-4">
+    {/* Food Name */}
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        Food Name *
+      </label>
+      <input
+        type="text"
+        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+        placeholder="e.g., Fresh Apple Pie"
+      />
+    </div>
+
+    {/* Food Image URL */}
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        Food Image URL *
+      </label>
+      <input
+        type="url"
+        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+        placeholder="https://example.com/food-image.jpg"
+      />
+    </div>
+
+    {/* Quantity and Expiry Date */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Quantity *
+        </label>
+        <input
+          type="number"
+          min="1"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+          placeholder="e.g., 5"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Expiry Date/Time *
+        </label>
+        <input
+          type="datetime-local"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+        />
+      </div>
+    </div>
+
+    {/* Pickup Location */}
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        Pickup Location *
+      </label>
+      <input
+        type="text"
+        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+        placeholder="e.g., 123 Main St, City"
+      />
+    </div>
+
+    {/* Additional Notes */}
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        Additional Notes
+      </label>
+      <textarea
+        rows="3"
+        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+        placeholder="Any special instructions or details about the food"
+      ></textarea>
+    </div>
+  </div>
+
+  {/* Submit Button */}
+  <div className="pt-4">
+    <button
+      type="submit"
+      className="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-colors shadow-md active:scale-[0.98]"
+    >
+      Add Food for Sharing
+    </button>
+  </div>
+</div>
+    );
+};
+
+export default AddFood;

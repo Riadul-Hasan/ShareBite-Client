@@ -1,0 +1,78 @@
+import React, { useState } from "react";
+import { useLoaderData } from "react-router";
+import AvailableFoodCard from "./AvailableFoodCard";
+import { MdOutlineEventAvailable, MdGridOn, MdViewAgenda } from "react-icons/md";
+
+const AvailableFoods = () => {
+  const initialData = useLoaderData();
+  const [data, setData] = useState(initialData);
+  const [sortOrder, setSortOrder] = useState("asc");
+  const [layoutColumns, setLayoutColumns] = useState(3); // 3 columns by default
+
+  const handleSort = () => {
+    const sortedData = [...data].sort((a, b) => {
+      const dateOfA = new Date(a.dateTime);
+      const dateOfB = new Date(b.dateTime);
+      return sortOrder === "asc" ? dateOfA - dateOfB : dateOfB - dateOfA;
+    });
+    setData(sortedData);
+    setSortOrder(sortOrder === "asc" ? "desc" : "asc");
+  };
+
+  const toggleLayout = () => {
+    setLayoutColumns(prev => prev === 3 ? 2 : 3);
+  };
+
+  // Determine grid classes based on layoutColumns state
+  const gridClasses = `container mx-auto grid grid-cols-1 md:grid-cols-${layoutColumns === 3 ? '2 lg:grid-cols-3' : '2'} gap-6`;
+
+  return (
+    <div className="py-10">
+      <section className="mb-10">
+        <div className="flex flex-col md:flex-row justify-between items-center bg-gradient-to-r from-amber-50 to-orange-50 p-4 md:p-16 lg:p-18 gap-4">
+          <div>
+            <h2 className="text-3xl font-bold flex items-center gap-2">
+              <MdOutlineEventAvailable />Available Foods
+            </h2>
+            <p className="mt-4 text-center md:text-left text-amber-700/80 max-w-2xl">
+              Discover fresh meals shared by your community. Sort to find what
+              needs to be claimed soonest.
+            </p>
+          </div>
+
+          <div className="flex gap-4">
+            <button
+              onClick={toggleLayout}
+              className="btn bg-gradient-to-r from-amber-400 to-amber-600 text-white rounded-xl border-none flex items-center gap-2"
+            >
+              {layoutColumns === 3 ? (
+                <>
+                  <MdViewAgenda /> 2 Columns
+                </>
+              ) : (
+                <>
+                  <MdGridOn /> 3 Columns
+                </>
+              )}
+            </button>
+            <button
+              onClick={handleSort}
+              className="btn bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl border-none"
+            >
+              Sort by Expiry:{" "}
+              {sortOrder === "asc" ? "Oldest First" : "Newest First"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div className={gridClasses}>
+        {data.map((food) => (
+          <AvailableFoodCard key={food._id} food={food} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default AvailableFoods;
